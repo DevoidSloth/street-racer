@@ -4,41 +4,7 @@ Every recording below was cut, filtered, levelled and re-timed for this game, so
 
 CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ . CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . CC0: https://creativecommons.org/publicdomain/zero/1.0/ . Public Domain Mark: https://creativecommons.org/publicdomain/mark/1.0/ .
 
-Recordings from Wikimedia Commons that were copied from YouTube carry the licence stated by the uploader; for those marked "licence review pending" a Commons reviewer had not yet confirmed it when they were fetched.
-
 Car names in source titles identify the recordings only; the makers have no connection to this game.
-
-## i4.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Honda S2000 - engine and exhaust sound (YouTube aTd8viYxxnU).opus" | Y Racing (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus (original: https://www.youtube.com/watch?v=aTd8viYxxnU) |
-
-## i4t.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Honda S2000 - engine and exhaust sound (YouTube aTd8viYxxnU).opus" | Y Racing (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus (original: https://www.youtube.com/watch?v=aTd8viYxxnU) |
-| "Mitsubishi Lancer Evolution VI - engine and exhaust sound (YouTube p2UANOqploM).opus" | prone (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_Evolution_VI_-_engine_and_exhaust_sound_(YouTube_p2UANOqploM).opus (original: https://www.youtube.com/watch?v=p2UANOqploM) |
-
-## i6t.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Alfa Romeo Giulia Quadrifoglio with Ragazzon exhaust - engine and exhaust sound (YouTube rRDq2o21i g).opus" | 9000 Giri • Elaborazioni Auto Sportive (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulia_Quadrifoglio_with_Ragazzon_exhaust_-_engine_and_exhaust_sound_(YouTube_rRDq2o21i_g).opus (original: https://www.youtube.com/watch?v=rRDq2o21i_g) |
-| "Nissan Skyline GT-R R34 - engine and exhaust sound (YouTube GWgYGT9IM4E).opus" | Matteo Torrisi Officina Del Pilota (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_R34_-_engine_and_exhaust_sound_(YouTube_GWgYGT9IM4E).opus (original: https://www.youtube.com/watch?v=GWgYGT9IM4E) |
-
-## i5.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Audi RS3 with Armytrix exhaust - engine and exhaust sound (YouTube Yl62vgh8DKM).opus" | ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Audi_RS3_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_Yl62vgh8DKM).opus (original: https://www.youtube.com/watch?v=Yl62vgh8DKM) |
-
-## v10.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "BMW M5 E60 - engine and exhaust sound (YouTube lFomO9-3vdM).opus" | asTUBE (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:BMW_M5_E60_-_engine_and_exhaust_sound_(YouTube_lFomO9-3vdM).opus (original: https://www.youtube.com/watch?v=lFomO9-3vdM) |
 
 ## v8.flac
 
@@ -48,32 +14,11 @@ Car names in source titles identify the recordings only; the makers have no conn
 | "G13.2-03-Sports Cars Race Over 1900 CC" from "GOLD TAPE: 13.2 Sports Cars Race Cars" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/GOLD_TAPE_13.2_Sports_Cars_Race_Cars |
 | "G13.2-06-Thunderbird" from "GOLD TAPE: 13.2 Sports Cars Race Cars" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/GOLD_TAPE_13.2_Sports_Cars_Race_Cars |
 
-## i6.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Alfa Romeo Giulia Quadrifoglio with Ragazzon exhaust - engine and exhaust sound (YouTube rRDq2o21i g).opus" | 9000 Giri • Elaborazioni Auto Sportive (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulia_Quadrifoglio_with_Ragazzon_exhaust_-_engine_and_exhaust_sound_(YouTube_rRDq2o21i_g).opus (original: https://www.youtube.com/watch?v=rRDq2o21i_g) |
-| "G13.2-05-Jag Fast Away" from "GOLD TAPE: 13.2 Sports Cars Race Cars" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/GOLD_TAPE_13.2_Sports_Cars_Race_Cars |
-| "G26-19-Long Motor Revving and Crash" from "GOLD TAPE: 26 Crashes" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/GOLD_TAPE_26_Crashes |
-
 ## i4b.flac
 
 | Recording | Author | Licence | Source |
 |---|---|---|---|
 | "G13.2-02-Sports Cars Race" from "GOLD TAPE: 13.2 Sports Cars Race Cars" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/GOLD_TAPE_13.2_Sports_Cars_Race_Cars |
-
-## rotary.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Mazda RX-7 - engine and exhaust sound (YouTube 4z0y1H2REvE).opus" | Taz Ringer (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Mazda_RX-7_-_engine_and_exhaust_sound_(YouTube_4z0y1H2REvE).opus (original: https://www.youtube.com/watch?v=4z0y1H2REvE) |
-
-## f4.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Subaru WRX STI with Tomei exhaust - engine and exhaust sound (YouTube t9X874j-g1E).opus" | Light Heart Media (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Subaru_WRX_STI_with_Tomei_exhaust_-_engine_and_exhaust_sound_(YouTube_t9X874j-g1E).opus |
-| "VEHAtv_VW dune buggy starts & drives around_CS_USC" from "SSE Library: VEHICLES" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/SSE_Library_VEHICLES |
 
 ## f6.flac
 
@@ -82,23 +27,11 @@ Car names in source titles identify the recordings only; the makers have no conn
 | "NLS92021anfahrtSteilstrecke" from "9XFQ+V9 Herschbroich, Deutschland - Racing cars at the Nürburgring" | aporee_org | Public Domain Mark 1.0 | https://archive.org/details/aporee_58983_67686 |
 | "VEHRace_1972 Porsche in fast; idle; stop_CS_USC" from "SSE Library: VEHICLES" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/SSE_Library_VEHICLES |
 
-## v12.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Lamborghini Murciélago with Fi Exhaust - engine and exhaust sound (YouTube iyWtAgi6R-s).opus" | FiExhaust (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Lamborghini_Murci%C3%A9lago_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_iyWtAgi6R-s).opus |
-
 ## v8f.flac
 
 | Recording | Author | Licence | Source |
 |---|---|---|---|
 | "Ferrari F355 under-hood exhaust sound.ogg" | enginemusic | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Ferrari_F355_under-hood_exhaust_sound.ogg |
-
-## v8m.flac
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Ford Mustang GT (S550) - engine and exhaust sound (YouTube 2ceiDjGgpI8).opus" | Cestni dirkač (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S550)_-_engine_and_exhaust_sound_(YouTube_2ceiDjGgpI8).opus |
 
 ## fx.flac: squeal
 
@@ -176,12 +109,6 @@ Car names in source titles identify the recordings only; the makers have no conn
 | Recording | Author | Licence | Source |
 |---|---|---|---|
 | "R16-35-Metal Thump" from "Red Library: Metal" | USC Cinema / Sunset Editorial Collection | CC0 1.0 | https://archive.org/details/Red_Library_Metal |
-
-## fx.flac: pop
-
-| Recording | Author | Licence | Source |
-|---|---|---|---|
-| "Audi RS3 with Armytrix exhaust - engine and exhaust sound (YouTube Yl62vgh8DKM).opus" | ARMYTRIX OFFICIAL SECOND CHANNEL (YouTube) | CC BY 3.0 (licence review pending) | https://commons.wikimedia.org/wiki/File:Audi_RS3_with_Armytrix_exhaust_-_engine_and_exhaust_sound_(YouTube_Yl62vgh8DKM).opus (original: https://www.youtube.com/watch?v=Yl62vgh8DKM) |
 
 ## bed_city.mp3
 

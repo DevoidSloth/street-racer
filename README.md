@@ -1,5 +1,5 @@
 # Neon Drift
-Drifting in the browser: four maps, 20 cars, races, time attack, free roam and multiplayer for up to 8. Three.js on WebGL2 with its own drift physics. Cars, towns and people are built by Blender scripts; music and most sounds are made from real recordings.
+Drifting in the browser: four maps, 20 cars, races, time attack, free roam and multiplayer for up to 8. Three.js on WebGL2 with its own drift physics. Cars, towns and people are built by Blender scripts; music and many sounds are made from real recordings; the remaining engines are synthesised.
 
     npm install
     npm start          # builds, then serves the game and multiplayer on http://localhost:8787
@@ -37,4 +37,4 @@ Each car has a shape file (`blender/cage_<id>.py`) and an interior (`blender/cab
 `src/render` picture pipeline, reflections, light. `src/car` car paint, dirt, cabins. `src/fx` smoke, spray, sparks, weather. `src/sim` physics, AI, scoring, race. `src/world` maps and people. `src/audio.js`, `src/audio` sound and music. `src/director.js` replays and opening shots. `src/net.js` and `server/` multiplayer. `src/ui` menus and HUD. Interfaces are in `CONTRACT.md`.
 
 ## Licences
-Sources are listed on the credits screen and in the `CREDITS.md` files under `public/assets`. Some engine recordings came from Wikimedia Commons copies of YouTube videos whose licence review was still pending: confirm or replace those before any public release.
+Sources are listed on the credits screen and in the `CREDITS.md` files under `public/assets`.

@@ -1,8 +1,9 @@
+import { ROOT_URL } from '../base.js';
 import * as THREE from 'three';
 import { makeMaterials, COMMON, SKY_FS } from './shaders.js';
 import { InstanceField } from './instances.js';
 import { makeExtras } from './extras.js';
-const DIR = '/assets/city/';
+const DIR = `${ROOT_URL}assets/city/`;
 const json = n => fetch(DIR + n).then(r => r.json()), bin = n => fetch(DIR + n).then(r => r.arrayBuffer());
 const bitmap = async n => createImageBitmap(n instanceof Blob ? n : await fetch(DIR + n).then(r => r.blob()), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 function pixels(b) { const c = new OffscreenCanvas(b.width, b.height), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0); return g.getImageData(0, 0, b.width, b.height).data; }

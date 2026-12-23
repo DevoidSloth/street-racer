@@ -1,3 +1,4 @@
+import { ROOT_URL } from '../base.js';
 import * as THREE from 'three';
 // Car cabins. Light from outside is stored per vertex for six directions (Cycles, blender/cabin_bake.py), so the live reflection probe
 // lights the dash, seats and doors through the real window openings; lamps and reflections are tested against the glass outlines.
@@ -6,7 +7,7 @@ const shared = {}, cache = new Map();
 function sharedTex(renderer) {
   if (shared.p) return shared.p;
   const T = new THREE.TextureLoader();
-  return shared.p = Promise.all([T.loadAsync('/assets/cars/cabin/detail.webp'), T.loadAsync('/assets/cars/cabin/labels.png')]).then(([d, l]) => {
+  return shared.p = Promise.all([T.loadAsync(`${ROOT_URL}assets/cars/cabin/detail.webp`), T.loadAsync(`${ROOT_URL}assets/cars/cabin/labels.png`)]).then(([d, l]) => {
     const w = d.image.width, n = d.image.height/w, c = document.createElement('canvas'); c.width = w; c.height = d.image.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(d.image, 0, 0); const px = g.getImageData(0, 0, w, c.height).data, out = new Uint8Array(px.length), row = w*4;
     for (let k = 0; k < n; k++) for (let y = 0; y < w; y++) out.set(px.subarray((k*w+w-1-y)*row, (k*w+w-y)*row), (k*w+y)*row);   // rows bottom up, like the uv
     const a = new THREE.DataArrayTexture(out, w, w, n); a.format = THREE.RGBAFormat; a.wrapS = a.wrapT = THREE.RepeatWrapping; a.minFilter = THREE.LinearMipmapLinearFilter; a.magFilter = THREE.LinearFilter; a.generateMipmaps = true; a.anisotropy = 8; a.needsUpdate = true; d.dispose();
@@ -14,14 +15,14 @@ function sharedTex(renderer) {
   });
 }
 export function loadCabin(loader, id) {
-  if (!cache.has(id)) cache.set(id, Promise.all([loader.loadAsync(`/assets/cars/cabin/${id}.glb`), fetch(`/assets/cars/cabin/${id}.json`).then(r => r.json()), new THREE.TextureLoader().loadAsync(`/assets/cars/cabin/${id}_dials.webp`)]).then(([g, meta, dials]) => {
+  if (!cache.has(id)) cache.set(id, Promise.all([loader.loadAsync(`${ROOT_URL}assets/cars/cabin/${id}.glb`), fetch(`${ROOT_URL}assets/cars/cabin/${id}.json`).then(r => r.json()), new THREE.TextureLoader().loadAsync(`${ROOT_URL}assets/cars/cabin/${id}_dials.webp`)]).then(([g, meta, dials]) => {
     dials.colorSpace = THREE.SRGBColorSpace; dials.anisotropy = 16; dials.premultiplyAlpha = false; const geo = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) geo[o.name] = { g: o.geometry, p: o.position.clone(), s: o.scale.x }; }); return { geo, meta, dials };
   }).catch(e => { cache.delete(id); throw e; }));
   return cache.get(id);
 }
 // the driver bends in the vertex shader, so his parts need plain metres
 const plain = q => { const P = q.g.attributes.position, n = P.count, a = new Float32Array(n*3); for (let i = 0; i < n; i++) { a[i*3] = P.getX(i)*q.s+q.p.x; a[i*3+1] = P.getY(i)*q.s+q.p.y; a[i*3+2] = P.getZ(i)*q.s+q.p.z; } q.g.setAttribute('position', new THREE.BufferAttribute(a, 3)); q.g.boundingBox = q.g.boundingSphere = null; return q.g; };
-export function loadDriver(loader) { return shared.d ??= Promise.all([loader.loadAsync('/assets/cars/cabin/driver.glb'), fetch('/assets/cars/cabin/driver.json').then(r => r.json())]).then(([g, meta]) => { const geo = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) geo[o.name] = plain({ g: o.geometry, p: o.position, s: o.scale.x }); }); return { geo, meta }; }); }
+export function loadDriver(loader) { return shared.d ??= Promise.all([loader.loadAsync(`${ROOT_URL}assets/cars/cabin/driver.glb`), fetch(`${ROOT_URL}assets/cars/cabin/driver.json`).then(r => r.json())]).then(([g, meta]) => { const geo = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh) geo[o.name] = plain({ g: o.geometry, p: o.position, s: o.scale.x }); }); return { geo, meta }; }); }
 const COMMON = /* glsl */`
 uniform mat4 uW2B;
 #define uEye ((uW2B*vec4(cameraPosition,1.)).xyz)

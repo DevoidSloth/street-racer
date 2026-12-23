@@ -1,8 +1,9 @@
+import { ROOT_URL } from '../../base.js';
 import * as THREE from 'three';
 import { makeMaterials, SKY_FS, VS_SIGN, FS_SIGN } from '../nordhavn/shaders.js';
 import { Field } from '../nordhavn/instances.js';
 import { makeAir } from '../nordhavn/air.js';
-export const meta = { id: 'nordhavn', order: 3, name: 'Nordlys', jp: 'Nordhavn', place: 'Frozen harbour under the northern lights', base: '/assets/maps/nordhavn/', color: '#3dffb0',
+export const meta = { id: 'nordhavn', order: 3, name: 'Nordlys', jp: 'Nordhavn', place: 'Frozen harbour under the northern lights', base: `${ROOT_URL}assets/maps/nordhavn/`, color: '#3dffb0',
   env: { flat: true, wet: .35, wetCar: .15, rain: 0, snow: .8, snowMask: true, fogColor: [.026, .058, .112], fogDensity: .0021, exposure: 1.5, sat: 1.12, headlights: 1, ambient: [.02, .05, .07], sun: { dir: [-40, 52, 60], color: '#a9c8f0', intensity: .3 }, hemi: ['#2a5470', '#101522', .8] } };
 const bitmap = async u => createImageBitmap(await fetch(u).then(r => r.blob()), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 function pixels(b) { const c = new OffscreenCanvas(b.width, b.height), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0); const d = g.getImageData(0, 0, b.width, b.height).data; b.close(); return d; }

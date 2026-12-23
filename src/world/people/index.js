@@ -1,3 +1,4 @@
+import { ROOT_URL } from '../../base.js';
 import * as THREE from 'three';
 import { unzip, join, sheet, strands } from './pack.js';
 import { Motion, makeBody, pose, plant, STRIDE } from './rig.js';
@@ -6,7 +7,7 @@ import { makeMaterials } from './material.js';
 import { MultiMesh, shadowList } from './crowdmesh.js';
 import { Crowd } from './crowd.js';
 import { loadNav } from './nav.js';
-const BASE = '/assets/people/', PEOPLE = 176, DRAWS = 640; // rows in the bone texture; draws per list (main, reflection, clear, shadow)
+const BASE = `${ROOT_URL}assets/people/`, PEOPLE = 176, DRAWS = 640; // rows in the bone texture; draws per list (main, reflection, clear, shadow)
 const lin = c => c < .04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
 /**
  * People for one map. `uniforms` are the shared uniforms, `city` is what the map's createMap returned.

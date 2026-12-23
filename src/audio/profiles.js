@@ -74,4 +74,7 @@ Object.assign(PROFILES, {
   hakone: v(PROFILES.bavar, { bank: 'i6', color: .5, tone: [2200, 9500], intake: [520, 1.2], warm: .6, formants: [[150, 1.5, 1.1], [480, 2.3, 1], [1250, 2.8, .6]] }), tourer: v(PROFILES.hayate, { color: .45, crackle: .18, formants: [[135, 1.6, 1.1], [400, 2.2, 1.05], [1050, 2.8, .6]] }), isar: v(LAYOUTS.i4, { bank: 'i4', color: .3, intake: [600, 1.1] }),
   corsa: v(LAYOUTS.v8f, { turbo: 1.4, flutter: false, crackle: .3, tone: [2600, 11000], warm: .5 }), hane: v(LAYOUTS.i4, { bank: 'i4b', color: .25, tune: 1.02, gain: .46 }), bosozoku: v(PROFILES.stutt, { color: .45, turbo: 1.3, crackle: .28, tone: [2300, 11000], warm: .7 }), keitora: v(LAYOUTS.screamer, { turbo: .6, tune: 1.05, tone: [2200, 9000], gain: .42 }),
 });
+// Only these recordings ship. Every other voice is synthesised from its own profile by the worklet.
+const RECORDED = new Set(['v8', 'v8f', 'f6', 'i4b']);
+for (const p of [...Object.values(PROFILES), ...Object.values(LAYOUTS)]) if (!RECORDED.has(p.bank)) delete p.bank;
 export const bankOf = p => p?.bank || null;

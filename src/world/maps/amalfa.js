@@ -1,3 +1,4 @@
+import { ROOT_URL } from '../../base.js';
 import * as THREE from 'three';
 import { HOOK } from '../amalfa/glsl.js';
 import { bakeSky, skyDome } from '../amalfa/sky.js';
@@ -6,7 +7,7 @@ import { bakeWaves, makeSea } from '../amalfa/water.js';
 import { Field } from '../amalfa/field.js';
 import { extras } from '../amalfa/extras.js';
 const SUN = [-.87, .205, .40];
-export const meta = { id: 'amalfa', order: 1, name: 'Porto Amalfa', jp: 'Costiera', place: 'Mediterranean cliffs, the last minutes of sun', base: '/assets/maps/amalfa/', color: '#ff9a4a',
+export const meta = { id: 'amalfa', order: 1, name: 'Porto Amalfa', jp: 'Costiera', place: 'Mediterranean cliffs, the last minutes of sun', base: `${ROOT_URL}assets/maps/amalfa/`, color: '#ff9a4a',
   env: { flat: false, wet: 0, wetCar: 0, rain: 0, snow: 0, fogColor: [.62, .47, .36], fogDensity: .00115, exposure: .78, sat: 1.10, headlights: .25, ambient: [.34, .36, .42], sun: { dir: SUN, color: '#ffc08a', intensity: 5.2 }, hemi: ['#8fb0dc', '#8a6a4c', 1.15] } };
 const bitmap = async u => createImageBitmap(await fetch(u).then(r => r.blob()), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 function sheet(renderer, b, srgb) { // 2 columns of 1024 px tiles straight into a texture array on the GPU

@@ -1,3 +1,4 @@
+import { ROOT_URL } from '../base.js';
 import * as THREE from 'three';
 import { carMaterials } from './materials.js';
 import { mergeParts, ORDER } from './surfaces.js';
@@ -26,7 +27,7 @@ function hook(scene) { if (scene.userData.carLod) return; scene.userData.carLod 
   L.sort((a, b) => a[0]-b[0]); L.forEach(([e, c], i) => { let l = 3; for (let j = 0; j < 3; j++) if (e < (j || !i || c.me ? LIM[j] : 4.5)*(c.level <= j ? 1.08 : 1)) { l = j; break; } c.setLevel(l); }); }; }
 const cache = new Map();
 export function loadCar(loader, id) {
-  if (!cache.has(id)) cache.set(id, Promise.all([loader.loadAsync(`/assets/cars/${id}.glb`), fetch(`/assets/cars/${id}.json`).then(r => r.json())]).then(([g, meta]) => {
+  if (!cache.has(id)) cache.set(id, Promise.all([loader.loadAsync(`${ROOT_URL}assets/cars/${id}.glb`), fetch(`${ROOT_URL}assets/cars/${id}.json`).then(r => r.json())]).then(([g, meta]) => {
     const parts = {}; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (!o.isMesh) return; let n = o.name, p = o; while (p && !/^(body|wheel|brake)/.test(p.name)) p = p.parent; if (p?.parent && /^(body|wheel|brake)/.test(p.parent.name)) p = p.parent; n = (p?.name ?? o.name).replace(/\.\d+$/, '').replace(/^(body_l1|body_l3|wheel_l1|wheel_l3|brake_l1|body_lod|wheel_lod|body|wheel_f|wheel_r|brake_f|brake_r).*$/, '$1');
       const geo = plain(o), c = geo.attributes.color ?? geo.attributes.color_1; if (c) { geo.setAttribute('aAO', c); geo.deleteAttribute('color'); } else { geo.setAttribute('aAO', new THREE.BufferAttribute(new Uint8Array(geo.attributes.position.count*3).fill(255), 3, true)); }
       const mn = o.material.name.replace(/\.\d+$/, '');

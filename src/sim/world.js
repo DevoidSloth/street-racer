@@ -1,4 +1,5 @@
 // Static world queries for the sim: signed distance to solids + surface type.
+import { ROOT_URL } from '../base.js';
 export class World {
   constructor(json, field, surface, height = null) {
     this.hgt = height; this.hn = height ? json.height.n : 0; this.hc = height ? json.height.cell : 1;
@@ -45,7 +46,7 @@ export class World {
 }
 
 /** Load the real city in the browser (or anywhere with fetch). */
-export async function loadWorld(base = '/assets/city/', name = 'city.json') {
+export async function loadWorld(base = `${ROOT_URL}assets/city/`, name = 'city.json') {
   const json = await (await fetch(base + name)).json();
   const [f, s, h] = await Promise.all([json.field.file, json.surface.file, json.height?.file].map(async p => p && (await fetch(base + p)).arrayBuffer()));
   return new World(json, new Float32Array(f), new Uint8Array(s), h ? new Float32Array(h) : null);

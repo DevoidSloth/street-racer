@@ -1,3 +1,4 @@
+import { ROOT_URL } from './base.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -34,7 +35,7 @@ function resize() { const w = innerWidth, h = innerHeight, mp = { ultra: 4.6e6, 
 addEventListener('resize', resize);
 
 async function boot() {
-  const mj = (await Promise.all(ROSTER.map(id => fetch(`/assets/cars/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).filter(m => m && CAR_SPECS[m.id]); mj.forEach(m => metas[m.id] = m); IDS = mj.map(m => m.id); if (!metas[S.car]) S.car = 'seiryu'; net.cars = new Set(IDS); S.bests = store.get('bests', {});
+  const mj = (await Promise.all(ROSTER.map(id => fetch(`${ROOT_URL}assets/cars/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).filter(m => m && CAR_SPECS[m.id]); mj.forEach(m => metas[m.id] = m); IDS = mj.map(m => m.id); if (!metas[S.car]) S.car = 'seiryu'; net.cars = new Set(IDS); S.bests = store.get('bests', {});
   ui = new UI(document.getElementById('ui'), { cars: mj.map(m => ({ ...m, stats: CAR_SPECS[m.id].stats ?? CAR_SPECS[m.id].display, spec: CAR_SPECS[m.id] })), save: { car: S.car, looks: S.looks, settings, name: S.name } }); window.ui = ui; showMaps(); ui.setMap?.(mapById(Q.get('map') ?? store.get('map', 'shinko')).meta.id); audio.setCars?.(mj.map(m => ({ id: m.id, spec: CAR_SPECS[m.id], redline: CAR_SPECS[m.id].redline }))); audio.onNowPlaying = d => ui.nowPlaying?.(d); ui.show('loading'); ui.setLoading(.05, 'Waking the city'); wireUI(); resize();
   await loadMap(Q.get('map') ?? store.get('map', 'shinko'), (p, l) => ui.setLoading(.1+p*.65, l));
   puffs = new Puffs(U); sparks = new Sparks(U); skids = new Skids(); scene.add(snow.mesh, puffs.mesh, sparks.mesh, skids.mesh, rain.mesh);
@@ -42,7 +43,7 @@ async function boot() {
   probe.update(renderer, scene, new THREE.Vector3(S.me.x, 1, S.me.z), 6); probe.update(renderer, scene, new THREE.Vector3(S.me.x, 1, S.me.z), 6); renderer.setAnimationLoop(frame); await settle(); ui.setLoading(1, 'Ready'); S.ready = true;
   if (Q.has('play')) start(Q.get('play') || 'free'); else enter('title');
 }
-const showMaps = () => ui.setMaps?.(MAPS.map(m => ({ img: `/assets/ui/maps/${m.meta.id}.jpg`, ...m.meta, best: S.bests?.[m.meta.id] ?? null })));
+const showMaps = () => ui.setMaps?.(MAPS.map(m => ({ img: `${ROOT_URL}assets/ui/maps/${m.meta.id}.jpg`, ...m.meta, best: S.bests?.[m.meta.id] ?? null })));
 // ---- maps: everything that belongs to a place is loaded, lit and thrown away together
 let env, map; const col = c => Array.isArray(c) ? new THREE.Color(...c) : new THREE.Color(c);
 let people = null; const settle = async () => { for (let i = 0; i < 3; i++) await new Promise(r => requestAnimationFrame(r)); }; // first frames compile the crowd: keep the loading screen up
