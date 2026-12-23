@@ -3,6 +3,49 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
-  "redirects": [{ "source": "/", "destination": "/racer", "permanent": false }],
-  "headers": [{ "source": "/racer/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }]
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/racer",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/racer",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/racer/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/racer/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/racer/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
 }

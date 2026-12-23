@@ -219,7 +219,7 @@ export class Net extends EventTarget {
   _open(resume) {
     return new Promise((ok, fail) => {
       let ws;
-      try { ws = new this.WS(this.url || defaultUrl()); } catch (err) { return fail(err); }
+      try { ws = new this.WS(this.url || import.meta.env?.VITE_NET_URL || defaultUrl()); } catch (err) { return fail(err); }
       this.ws?.close(); this.ws = ws;
       ws.binaryType = 'arraybuffer';
       const timer = this._after(6000, () => { ws.close(); fail(new Error('Connection timed out')); });

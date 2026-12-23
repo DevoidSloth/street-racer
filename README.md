@@ -38,3 +38,11 @@ Each car has a shape file (`blender/cage_<id>.py`) and an interior (`blender/cab
 
 ## Licences
 Sources are listed on the credits screen and in the `CREDITS.md` files under `public/assets`.
+
+## Hosting (vrep.org/racer)
+The game files are on Vercel (project `street-racer`; `vrep` forwards `/racer` to it) and multiplayer runs on Cloudflare (`cloudflare/`, worker `neon-drift-net`).
+
+    npx wrangler deploy -c cloudflare/wrangler.jsonc        # multiplayer server
+    VITE_NET_URL=wss://neon-drift-net.topple.workers.dev/ws npx vite build --base=/racer/ --outDir site/racer
+    cp vercel.site.json site/vercel.json && (cd site && npx vercel deploy --prod --project street-racer)
+    node tools/net-check.mjs wss://neon-drift-net.topple.workers.dev/ws   # end-to-end check
