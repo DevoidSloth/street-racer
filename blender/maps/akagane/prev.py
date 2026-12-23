@@ -1,0 +1,2 @@
+import numpy as np; from PIL import Image
+im=Image.open('work/sky.png').convert('RGB'); im=im.resize((4096,1024)); a=np.asarray(im)/255.; x=(2**(a*8.2)-1)/8*.8; y=np.clip(x/(x+.6)*1.25,0,1)**(1/2.2); im=Image.fromarray((y*255).astype('u1')); S=Image.new('RGB',(2048,1312)); S.paste(im.resize((2048,512)),(0,0)); S.paste(im.crop((1400,350,3448,750)),(0,512)); S.paste(im.crop((0,350,2048,750)),(0,912)); S.save('work/sky_prev.jpg'); print(x.max(), x.mean((0,1)))

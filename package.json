@@ -1,0 +1,22 @@
+{
+  "name": "neon-drift",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js & vite --host",
+    "build": "vite build",
+    "start": "vite build && node server/index.js",
+    "server": "node server/index.js",
+    "assets:cars": "blender/cars.sh",
+    "test": "node --test \"test/*.mjs\""
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "three": "^0.188.0",
+    "vite": "^8.4.0"
+  }
+}

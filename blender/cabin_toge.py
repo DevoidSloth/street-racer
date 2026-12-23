@@ -1,0 +1,32 @@
+"""Toge 86 : 1983 mountain-pass hatch, right-hand drive. All straight edges: shelf dash with a square binnacle, boxed vents, cassette deck, slider heater, wide two-spoke pad wheel, crank windows, wine-red cloth, and a paper cup of water in the holder."""
+from cabin_lib import *
+META = dict(rpm=9000, speed=240, boost=(-1, 2), gears=5, lit=(1.0, .60, .24), glow=.9, screen='none', radio='#ff8a2a', fm='FM 76.1', ratio=8, lean=.20, dash=.9, foot=(.75, .42, .18))
+EYE = (-.36, -.335, 1.095)
+DIAL = dict(font='helv', ink=(238, 236, 228), face=(15, 15, 16), lit=(255, 160, 74), red=(240, 60, 20), rpm=9, redline=7.8, speed=240, sub='x1000 r/min', turned=False, tk=.9, picup=True, g=dict(A=dict(sz=.115), B=dict(sz=.098, skip=2)))
+RD = (.105, .012, .018); RI = (.17, .020, .026); BK = (.022, .022, .023); BR = (.040, .020, .020); ST = (.16, .03, .035)
+def build(k, B, c):
+    X = Ctx(k, B, c, EYE); H, Y0, zf = X.H, X.Y0, X.zf; ORN = (1., .20, .02)
+    # shelf with a hard lip, upright face, tray cut under it
+    s = lambda dx=0.: [(.50, .893, .03), (.345+dx, .888, .012), (.338+dx, .800, .012), (.352+dx, .792, .008), (.352+dx, .660, .015), (.43+dx, .642, 0)]
+    vs = [(.600, .735, .112, .052), (-.605, .735, .100, .052), (.055, .745, .092, .050), (-.055, .745, .092, .050)]
+    D = Dash(X, {0: s(), .3: s(), .55: s(), .69: s(.012)}, mat='vinyl', col=BK, holes=[vhole(*v) for v in vs]); [squarevent(X, D, *v, n=4) for v in vs]; defrost(X, D, -.56, .56, .040, .013); dashtop(X, D, ((-.45, .20), (.50, .12)), None, gapdx=-.05, sensor=None)
+    k.box(D.fr(H*-.35, .845, .001), .42, .022, .003, 'hard', .001, col=RD); label(k, D.fr(H*-.35, .845, .0042), 'twin16', .009); [gap(X, D, [(a, .780), (b, .780)]) for a, b in ((.14, .66),)]; gap(X, D, ccwf([(.140, .772), (.520, .772), (.520, .672), (.140, .672)], .008, 4), closed=True); k.box(D.fr(.33, .755, .001), .060, .014, .006, 'chrome', .002, col=(.3,)*3)
+    # square binnacle
+    F = face((.316, Y0, .900), .12); o = ccwf([(-.182, -.062), (.182, -.062), (.182, .046), (.172, .058), (-.172, .058), (-.182, .046)], .008, 5); housing(k, F, o, L=.15, mat='vinyl', col=BK, lip=.006, drop=.006, taper=.002, d0=.030); k.pivots['cluster'] = dict(o=F.o.tolist(), axis=F.z.tolist(), up=F.y.tolist())
+    op = dict(needle=ORN, lip='gloss'); cluster(k, F.at(0, 0, -.034), grow(o, -.005), [(-.018, -.002, .0490, 'A', 'n_rpm', 125, -125, op), (.103, -.002, .0490, 'B', 'n_speed', 125, -125, op), (-.122, .025, .0220, 's0', 'n_temp', 60, -60, op), (-.122, -.030, .0220, 's1', 'n_fuel', 60, -60, op)], warn=[(n, .042, .034-i*.0145, .0085) for i, n in enumerate(('left', 'beam', 'oil', 'batt', 'hb'))]+[('right', .164, .034, .0085)], gd=.020)
+    # centre: flat panel dropping straight down
+    P = Stack(X, [(.336, .706), (.328, .640), (.312, .560), (.262, .490), (.150, .452), (.02, .440), (-.16, .436)], [(0, .112), (.4, .110), (1, .088)]); L = P.len; q = [L*v for v in (0, .115, .235, .40, 1.)]
+    P.face(0, q[1], [], 'hard', BK); m_sliders(X, P.fr(q[1]/2, 0, 0), .186, .040, 2)
+    P.face(q[1]+.001, q[2], [rr((0, (q[1]+q[2])/2), .180, .052, .003, 4)], 'hard', BK, hd=[.01]); m_radio(X, P.fr((q[1]+q[2])/2, 0, -.002), .178, .050, 'tape', brand='brand5')
+    f = P.fr((q[2]+q[3])/2, .045); P.face(q[2]+.001, q[3], [rr((.045, (q[2]+q[3])/2), .092, .050, .004, 4)], 'hard', BK, hd=[.004]); k.slab(f.at(0, 0, -.003), rr((0, 0), .089, .047, .004, 4), .005, 'hard', .0015, col=(.030,)*3); k.box(f.at(0, .012, .002), .032, .004, .001, 'void', .0004, edges='none'); f = P.fr((q[2]+q[3])/2, -.040); k.lathe(f, [(.0165, -.002), (.0165, .003), (.0145, .0045), (.0115, .004), (.0110, .009), (.0090, .0105), (.00001, .011)], 'chrome', 36, col=(.35,)*3, ang=50); rocker(k, P.fr((q[2]+q[3])/2, -.082), .022, .034, 'hazard')
+    qb = q[3]+.150; P.face(q[3]+.001, q[4], [dens(rr((0, qb), .112, .140, .010, 5), .012), circ((-.045*H*-1, q[3]+.045), .036, 40)], 'vinyl', BK, hd=[.01, .02]); g = P.fr(qb, 0, -.004); shifter(k, Fr(g.o, (0, -1, 0), (1, 0, 0)).tilt(-.12), .165, 'ball', (.110, .138), col=(.012,)*3, st=ST); g = P.fr(q[3]+.045, .045*H, -.040); cup(k, Fr(g.o, (0, -1, 0), (1, 0, 0)))
+    P.blend(D, (.012, .012), .006, 'vinyl', BK); zt = lambda x: np.interp(x, [-.60, -.16, .02, .15, .262, .31], [.400, .426, .430, .442, .480, .550]); console(X, -.082, .082, .28, -.42, zt, mat='vinyl', col=BK, holes=[dens(rr((-.27, .030*H), .150, .050, .012, 5), .015)]); handbrake(k, Fr((-.335, .030*H, .405), (1, 0, 0), (0, 1, 0)), .230, col=BK, st=ST, up=.24)
+    knee(X, D, -.69, -.12, [(.43, .58), (.52, .48), (.62, .42)], 0, mat='hard', col=BK); knee(X, D, .12, .69, [(.44, .60), (.44, .56), (.58, .53)], 0, mat='hard', col=BK)
+    for i, n in enumerate(('sw_fog', 'ac_rear', 'lights', 'choke')): f = D.fr(-.640+i*.0*H, .690) if 0 else facing(Fr((.352, Y0-H*(-.125)+(i % 2)*.0, .700), (0, -1, 0), (0, 0, 1)), (-1, 0, 0)); break
+    [rocker(k, D.fr(Y0+(i-1.5)*.052, .700, .001), .040, .022, n) for i, n in enumerate(('sw_fog', 'ac_rear', 'wiper', 'lights'))]
+    # two-spoke pad wheel with a thin hard rim
+    W = face((.158, Y0, .712), .36); wheel_air(k, W, .182, ccwf([(-.082, -.050), (.082, -.050), (.074, .036), (-.074, .036)], .014, 6), ((-12, .070, .050), (192, .070, .050)), .026, 0, 'leather', BK, (.05,)*3, a=.0130, b=.0145, pad='vinyl', pcol=BK, emblem='emb_mount', esize=.032, crown=.010, two=[(-.060, -.030), (.060, -.030)]); column(k, W, .17, keyside=1); pedals(k, .560, Y0-.02, zf, kind='plain')
+    doors(X, .56, -.60, th=.046, arm=(.52, .058), armx=(.22, .86), mats=('vinyl', 'weave', 'vinyl'), cols=(BK, RI, RD), ins=[(.10, .90), (.93, .90), (.93, .60), (.10, .60)], handle='small', hx=(.20, .76), hcol=(.5,)*3, pull='strap', win='crank', winx=.30, bulge=.0, spk=('round', .17, .20, .058), strip=[(.575, .008, 'chrome', (.4,)*3)], waist=.0, top=.012)
+    seats(X, .20, SEDAN, col=RD, ins=RI, acc=(.03, .03, .03), fab='fabric', imat='weave', back='vinyl', slots=False, head=dict(w=.25, h=.14, r=.030, d=.065, hole=True)); belts3(X, -.63, 1.00, EYE[0]-.05)
+    quarters(X, -.605, -1.12, zf+.05, .56, mat='vinyl', col=BK, top=.018); rearbench(X, .0, .98, .92, RD, RI, (.03,)*3); shelf(X, -1.13, -1.66, .905, .60, .55, col=(.020, .018, .018)); backwall(X, -1.40, .915)
+    room(X, -.60, zt=.375, tw=.080, sill=zf+.11, ys=.635, xb=-1.66, xr=-1.40, zback=.37, lcol=(.105, .098, .090), pcol=BK, carpet=(.030, .012, .013), mcol=(.016, .012, .012), medge=(.18, .02, .025)); visors(X, .0, .150, .10, .43, col=(.10, .095, .088)); mirrorkit(X, .20, .085, .205, .056, .05, rear=1.14); lamp(X, -.25, .10, .06, (.10,)*3)

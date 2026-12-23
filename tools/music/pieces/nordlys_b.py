@@ -1,0 +1,51 @@
+"""ISDANS (ice dance) — Nordhavn, second track. D with a raised fourth, 144. A fiddle dance in the manner of a halling: melody over open-string drones, feet on the floor, then drums the size of boats.
+Solo violin with a second violin holding the drones stands in for the Hardanger fiddle. The theme's hook comes as the slow tune, in B minor."""
+from parts import *
+T1 = "D5:.5> E5 F#5 A5> G#5:.5- F#5 E5 F#5 | D5:.5> E5- F#5 D5 A4:1> B4:.5- C#5 | D5:.5> E5 F#5 A5> B5:.5- A5 G#5- F#5 | E5:.5> F#5- E5 C#5 A4:2 | D5:.5> E5 F#5 A5> G#5:.5- F#5 E5 F#5 | A5:.5> F#5- D5 F#5 A5:1> B5:.5- C#6 | B5:.5> A5- G#5 E5 F#5:.5- E5 D5 C#5 | E5:.5 F#5- E5 C#5 D5:2> |"
+T2 = "A5:.5> F#5 A5 B5 C#6:.5>- B5 A5- G#5 | A5:.5> F#5- D5 F#5 {G#5} E5:1 F#5:1> | A5:.5> F#5 A5 B5 C#6:.5>- D6 C#6- A5 | B5:.5> G#5- E5 G#5 F#5:1 E5:1> | D6:.5> C#6- B5 A5 B5:.5>- A5 G#5- F#5 | A5:.5> F#5- D5 E5 F#5:1> A5:1 | G#5:.5> F#5- E5 D5 C#5:.5- E5 D5- C#5 | {C#5} D5:1 A4:1 D5:2> |"
+HT = "D Bm7 E A D F#m7 E A7sus4:2 D:2"; HS = "Bm Gmaj7 D F#m7 Gmaj7 D/F# Em7 F#m7"
+SL = "B4:1 F#5:1.5 G5:.5 F#5:1 | D5:3 C#5:.5 D5:.5 | D5:1 A5:1.5 B5:.5 A5:1 | F#5:3 r:1 | B4:1 D6:1.5 C#6:.5 B5:1 | A5:2 F#5:1 E5:1 | G5:1.5 F#5:.5 E5:1 D5:1 | F#5:3 r:1 |"
+FEET = [('8...5...8...5...', '..4...4...4...44'), ('8...5...8.5.5...', '..4...4.4.4...44')]; BOAT = [('9.....7.9...7...', '..5.5...6.5.5.66', '6...6...6...6...'), ('9.....7.9.7.7...', '..5.5...6.5.6666', '6...6...6...6.6.')]
+def build(end=None):
+    p = Piece('nordlys_b', 'Isdans', [(0, 84), (14, 100), (16, 144), (336, 144), (337, 92), (367, 92), (368, 148), (430, 148), (436, 120)], 444, tail=7, ferm={8: .3}); P = orchestra(p); fd = Bow(p, 'violin', 'violin', -.05, glide=.03, rng=20); dr = Bow(p, 'drone', 'violin', .1, glide=.03, rng=20); vc = Bow(p, 'cello', 'cello', .15); tk = Hits(p, 'taiko', 'taiko'); hd = Hits(p, 'hand', 'hand'); oc = Hits(p, 'orch', 'orch'); kit = Kit(p, 'kit', .8); bs = Pluck(p, 'bass', 'ebass', strings=OPEN['b'], rng=12, rel=.07); rh = Pluck(p, 'rhy', 'egtr', rng=12, rel=.08); hn = Bow(p, 'horn', 'horn', .25, [(0, 0, 0, 0, 0), (-3, .02, -.15, 6, -3)]); lo = Bow(p, 'voice', 'voice', 0, [(0, 0, .15, 0, 0), (2, .03, -.25, 6, -2), (-2, .045, .35, -6, -3)], glide=.05); hp = Pluck(p, 'harp', 'harp', -.3, strings=list(range(24, 104, 4)), rel=.8, rng=20); bl = Pluck(p, 'bells', 'glock', .3, strings=list(range(60, 110, 3)), rel=1., rng=18)
+    def tune(m, b0, v=.68, tr=0, drone=True, who=None):
+        ev = mel(m, b0, vel=v, tr=tr); (who or fd).play(ev, swell=1.6, rel=.1, vib=(5.5, .1, .35))
+        if drone:
+            for i in range(0, 32, 2): b = b0+i; hi = [e['n'][0] for e in ev if b <= e['b'] < b+2]; n = 69+tr if min(hi, default=80) > 70+tr else 62+tr; dr.play([dict(b=b, d=.95, n=[n], v=v*.62, f='>', g=[]), dict(b=b+1, d=.95, n=[n], v=v*.5, f='', g=[])], swell=1.5, rel=.08)
+        return ev
+    def feet(b0, bars, v=1., clap=False):
+        for i in range(bars): a, b = FEET[i % 2]; hd.pat(b0+i*4, 'cajon', a, v=.8*v, tune=-3); hd.pat(b0+i*4, 'frame', b, v=.85*v, pan=.25); hd.pat(b0+i*4, 'clap', '....7.......7...', v=.75*v, pan=-.2) if clap else None
+    def boats(b0, bars, v=1.):
+        for i in range(bars): a, b, c = BOAT[i % 2]; tk.pat(b0+i*4, 'odaiko', a, v=.95*v); tk.pat(b0+i*4, 'mid', b, v=.8*v, tune=-2.4, pan=.3); tk.pat(b0+i*4, 'mal', c, v=.6*v, pan=-.3)
+    # --- 1-4: tuning up in the cold. 5-12: the dance, alone but for his boots
+    p.harm += chords("D5:16", 0); dr.play(mel("D4:8_ | A4:8_ |".replace(' |', ''), 0, vel=.4), dyn=hairpin((0, -14), (6, -3), (16, -6)), swell=5); fd.play(mel(r"r:2 A4:2/ | D5:1 E5:.5- F#5 G#5:2~ | A5:3 {B5} A5:.5- F#5 | G#5:1 F#5:.5- E5 A4:2 |", 0, vel=.56), swell=4, hum=.014)
+    p.harm += (h := chords(HT, 16)); tune(T1, 16, .62); feet(16, 8, .6)
+    # --- 13-20 again with drums; 21-28 second strain, celli dig the ground
+    p.harm += (h := chords(HT, 48)); tune(T1, 48, .68); feet(48, 8, .85, True); [tk.pat(48+i*4, 'odaiko', '7.......5.......', v=.8) for i in range(8)]; P['vc'].play([dict(b=c['b']+i, d=1, n=[38], v=.5, f='>', g=[]) for c in h for i in range(int(c['d']))], dyn=hairpin((48, -8), (80, -1))); tk.roll(76, 79.75, 'mid', .2, .8, .25, tune=-2.4)
+    p.harm += (h := chords(HT, 80)); tune(T2, 80, .72); feet(80, 8, .8, True); boats(80, 8, .8); P['vc'].play(ost(h, '0 2 0 0 0 2 0 2', .5, 45, .62)); P['va'].play(ost(h, '- 1 2 1 - 1 2 1', .5, 57, .55)); bs.line(degs(h, 'r _ r - r _ r 5', .5, 28, .62)); lo.play([dict(b=c['b'], d=c['d'], n=[38+((c['root']-38) % 12)], v=.5, f='_', g=[]) for c in h], swell=2)
+    # --- 29-44: the slow tune over the same feet: hook in B minor, horns, then violins
+    K1 = {'k': '9..7 ..8. ..9. ....', 's': '.... 9... .... 9...', 'h': '7.5. 7.5. 7.5. 7.5.'}; K2 = {'k': '9..7 ..8. .89. ....', 's': '.... 9..2 .... 9.33', 'h': '7.5. 7.5. 7.5. 7.55'}
+    def slow(b0, v=1., tr=0, top=True, fl='s s 1 1 2 2 3 3', k=True):
+        h = up(chords(HS, b0), tr) if tr else chords(HS, b0); p.harm += h; mm = mel(SL, b0, vel=.66, tr=tr); boats(b0, 8, .85*v); strings(p, h, .52, hairpin((b0, -2), (b0+32, 1)), 50, 71, parts=('va', 'vc', 'cb')); bs.line(degs(h, ['r> r r r 5 r 8 5', 'r> r r r 5 r 5 l'], .5, 28, .68)); powers(rh, h, [(0, 1.9, 1, 0), (2, 1.4, .9, 0), (3.5, .5, .8, 1)], .7*v); hn.play(shift(mm, 0, -12))
+        if k: beatbox(kit, b0, 8, [K1, K2], .95*v, fill=fl)
+        if top: P['vl'].play(mm); P['vl2'].play([{**e, 'f': '_'} for e in inter(mm, h, False)])
+        return h
+    slow(112, .9, top=False); fd.play(mel("r:3 F#5:.5- G5 | F#5:.5> D5- B4 D5 B4:1 r:1 | r:3 A5:.5- B5 | A5:.5> F#5- C#5 F#5 A5:1 r:1 | r:3 B5:.5- C#6 | D6:.5> A5- F#5 A5 D5:1 r:1 | r:2 G5:.5- F#5 E5- D5 | C#5:.5 E5- F#5 A5 C#6:2 |", 112, vel=.62), swell=1.8); slow(144, 1., fl='s 1 s 1 2 2 3 3')
+    # --- 45-52: drums and low voices, call and answer
+    p.harm += chords("B5:32", 176); boats(176, 8, 1.); feet(176, 8, .9, True); [oc.hit(176+i*8, 'bd', .8) for i in range(4)]; lo.play(mel("B2:1.5> B2:.5 D3:1 E3:1 | F#3:3 r:1 | B2:1.5> B2:.5 D3:1 E3:1 | D3:2 A2:2 | B2:1.5> B2:.5 D3:1 E3:1 | F#3:2 A3:2 | F#3:1.5 E3:.5 D3:1 C#3:1 | B2:3 r:1 |", 176, vel=.72), swell=2, rel=.2); vc.play(mel("r:4 | r:2 F#3:.5> E3- D3 F#3 | r:4 | r:2 D3:.5> E3- D3 C#3 | r:4 | r:2 A3:.5> F#3- E3 F#3 | r:4 | r:1 B2:.5 C#3 D3 E3 F#3 G#3 |", 176, vel=.7), swell=1.5)
+    # --- 53-60: first strain down in the cello, violin throws sparks; 61-68 second strain with everything short
+    p.harm += (h := chords(HT, 208)); vc.play(mel(T1, 208, vel=.68, tr=-12), swell=1.6, rel=.1); feet(208, 8, .9, True); boats(208, 8, .7); bs.line(degs(h, 'r _ r - r _ r 5', .5, 28, .62)); fd.play(mel("r:3 F#5:.5 A5 | D6:1> r:3 | r:3 E5:.5 G#5 | B5:1> A5:1 r:2 | r:3 F#5:.5 A5 | C#6:1> r:3 | r:2 G#5:.5 B5 D6 E6 | C#6:1 A5:1 D6:2* |", 208, vel=.62), swell=1.8); P['va'].play(ost(h, '- 1 2 1 - 1 2 1', .5, 57, .5), dyn=hairpin((208, -6), (240, 0)))
+    p.harm += (h := chords(HT, 240)); tune(T2, 240, .74); P['vl'].play(mel(T2, 240, vel=.56), swell=1.6); beatbox(kit, 240, 8, [K1, K2], .95, fill='s s s s 1 2 3 3'); boats(240, 8, .8); bs.line(degs(h, 'r r r r r r 5 8', .5, 28, .68)); P['vc'].play(ost(h, '0 2 0 0 0 2 0 2', .5, 45, .62)); P['va'].play(ost(h, '0 1 2 1 0 1 2 1', .5, 57, .56)); powers(rh, h, [(0, 1.9, .9, 0), (2, 1.9, .85, 0)], .62)
+    # --- 69-84: slow tune twice, second time a violin above it all
+    slow(272, 1.); slow(304, 1.05, fl='s s s s 1 1 3 k+s'); fd.play(mel("F#5:4_ | B5:4_ | A5:2 D6:2 | C#6:4_ | D6:2 G5:2 | F#5:2 A5:2 | B5:2 E6:2 | C#6:2 A#5:2 |".replace('A#5', 'A5'), 304, vel=.62))
+    # --- 85-92: snow stops. Harp, bells, the hook in the major, slowly
+    p.harm += (h := chords("Gmaj7 D/F# Em7 A7sus4 Gmaj7 F#m7 Em7 A7sus4", 336)); hp.line(arp(h, '0 2 3 4 5 4 3 2', .5, 40, .42), ring=True, let=2, hum=.012); fd.play(mel(r"r:2 D5:1 A5:1~ | A5:1.5 B5:.5 A5:1 F#5:1 | G5:3 E5:1 | D5:4_ | r:1 D5:1 B5:2/ | A5:2 E5:1 F#5:1 | G5:1.5 A5:.5 B5:1 D6:1 | E6:4_ |", 336, vel=.48), swell=4, hum=.012); bl.line(mel("r:4 | r:2 F#6:2 | r:4 | r:2 A6:2 | r:4 | r:2 C#7:2 | r:4 | r:4 |", 336, vel=.32), ring=True, let=4); strings(p, h, .32, hairpin((336, -14), (356, -5), (368, 1)), 52, 76, bass=False); tk.roll(360, 367.5, 'odaiko', .06, .8, .25); oc.hit(336, 'bd', .7)
+    # --- 93-108: up a tone, dance and boats together, to the end of the floor
+    for k, m in enumerate((T1, T2)):
+        b0 = 368+k*32; h = up(chords(HT, b0), 2); p.harm += h; tune(m, b0, .76, 2); P['vl'].play(mel(m, b0, vel=.6, tr=2), swell=1.6); beatbox(kit, b0, 8, [K1, K2], 1.02, fill=['s 1 s 1 2 2 3 3', 's s s s 1 2 3 3'][k]); boats(b0, 8, .95); feet(b0, 8, .8, True); bs.line(degs(h, ['r> r r r 5 r 8 5', 'r> r r r 5 r 5 l'], .5, 28, .72)); powers(rh, h, [(0, 1.4, 1, 0), (1.5, 1, .9, 0), (2.5, 1.4, .9, 0)], .72); P['vc'].play(ost(h, '0 2 0 0 0 2 0 2', .5, 45, .66)); P['va'].play(ost(h, '0 1 2 1 0 1 2 1', .5, 57, .6)); hn.play([dict(b=c['b'], d=c['d'], n=[near(c['pcs'][2], 57)], v=.58, f='_', g=[]) for c in h]); lo.play([dict(b=c['b'], d=c['d'], n=[38+((c['root']-38) % 12)], v=.6, f='_', g=[]) for c in h], swell=2)
+    p.harm += up(chords("D5:12", 432), 2)
+    for b in (432, 433.5, 435): [tk.hit(b, a, .95) for a in ('odaiko', 'mal')]; kit.hit(b, 'k', .95); kit.hit(b, 'c', .85, choke=None if b == 435 else .5); rh.strum(b, .7 if b < 435 else 5, [40, 47, 52, None], .82); bs.line([dict(b=b, d=.7 if b < 435 else 5, n=[28], v=.8, f='', g=[])]); P['vc'].play([dict(b=b, d=.6 if b < 435 else 5, n=[40], v=.75, f='.' if b < 435 else '_', g=[])], rel=.6); fd.play([dict(b=b, d=.7 if b < 435 else 6, n=[76], v=.75, f='>', g=[])], rel=.8); dr.play([dict(b=b, d=.7 if b < 435 else 6, n=[71], v=.6, f='>', g=[])], rel=.8)
+    finish(bs, rh, hp, bl); return p
+def mixit(p, **k):
+    mix_band(p, st={'taiko': 'rhythm', 'hand': 'rhythm', 'kit': 'high', 'horn': 'high', 'cello': 'lead', 'orch': 'rhythm', 'bass': 'bed'}, lv={'kit': -.5, 'orch': 3, 'hand': 1, 'harp': 2, 'bells': -2}); p.mix('drone', 'lead', -25, eq=[('hp', 200, 0, .7), ('pk', 2500, -2, 1)], send=-9, room=-14); p.mix('voice', 'bed', -25, eq=[('hp', 80, 0, .7), ('pk', 250, -2, 1), ('hs', 3000, 2, .7)], send=-7); mix_orch(p, {'vl': 'high', 'vl2': 'high', 'va': 'bed', 'vc': 'bed', 'cb': 'bed'}, -23, -8); return mixdown(p, **k)
+if __name__ == '__main__': mixit(build())

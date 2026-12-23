@@ -1,0 +1,15 @@
+"""Instrument reel: one short phrase each, in the order named in cues."""
+from parts import *
+def build(end=None):
+    p = Piece('demo', 'Instrument reel', [(0, 92)], 48, tail=4); orchestra(p); pn = Piano(p); vn = Bow(p, 'violin', 'violin', 0); sh = Bow(p, 'shaku', 'shaku', 0, rng=16); ko = Pluck(p, 'koto', 'danso', .15, strings=list(range(47, 86, 3)), rel=.5); ny = Pluck(p, 'nylon', 'nylon', -.2, rel=.3); st = Pluck(p, 'steel', 'steel', .1, rel=.3); ld = Pluck(p, 'lead', 'stratb', 0, rng=14, rel=.12); rh = Pluck(p, 'rhy', 'egtr', 0, rng=12); bs = Pluck(p, 'bass', 'ebass', strings=OPEN['b'], rng=14); kit = Kit(p, 'kit', .5); tk = Hits(p, 'taiko', 'taiko'); vc = Bow(p, 'cello', 'cello', 0)
+    pn.play(mel("D3+A3:1 A4:1.5 Bb4:.5 A4:1 |", 0, vel=.5), [0, 4]); vn.play(mel("D5:1 A5:1.5~ Bb5:.5 A5:1 |", 4, vel=.7)); vc.play(mel("D3:1 C4:1.5~ D4:.5 C4:1 |", 8, vel=.65)); strings(p, chords("Bbmaj7:4 C:2 Dm:2", 12), .6, hairpin((12, -4), (18, 2), (20, 0)), 50, 74)
+    sh.play(mel(r"A4:.5 D5:1.5/ {Eb5} D5:.5 A5:1.5/\ | A5:.5 Bb5:.5 A5:1 G5:.5 Eb5:.5~ D5:1\ |", 20, vel=.65), vib=(5, .2, .5)); ko.line(mel(r"D3:.5 A3 D4 Eb4 G4:.25 A4 Bb4 A4 D5:1/ |", 24, vel=.6), ring=True, let=2)
+    [ny.strum(28+b, 1.5, sp, v, up=u, ms=m) for b, sp, v, u, m in ((0, [40, 47, 52, 55, 59, 64], .6, 0, 22), (1, [40, 47, 52, 55, 59, 64], .4, 1, 14), (1.5, [45, 52, 57, 60, 64, None], .6, 0, 14))]; ny.line(mel("r:2 A4:.25 B4 C5 D5 E5:1 |", 28, vel=.6)); [st.strum(32+b, d, [None, 45, 52, 57, 60, 64], v, up=u) for b, d, v, u in ((0, 1, .7, 0), (1, .5, .5, 0), (1.5, .5, .5, 1), (2.5, .5, .5, 1), (3, 1, .75, 0))]
+    kit.bar(36, {'k': '9..9 ..8. 9... ....', 's': '.... 9..2 .2.. ....', 'h': '7373 7373 73.. ....'}); kit.fill(38.5, 's s 1 2 3 3', .25); kit.hit(40, 'c', .9); kit.bar(40, {'k': '9... ..9. 9...', 's': '.... 9... ....', 'R': '..7. 7.7. ....'})
+    ld.line(mel("E4:.5 B4:1/ C5:.5 B4:1 G4:.5 E4:.5 |", 40, vel=.75)); [rh.strum(40+b, d, [40, 47, 52], .8, ms=6) for b, d in ((0, 1.4), (1.5, 1), (2.5, 1.5))]; bs.line(mel("E1:.5 E1 E2 E1 G1 E1 D2 B1 |", 40, vel=.75))
+    tk.pat(44, 'odaiko', '9... ..6. 9... 9...'); tk.pat(44, 'mid', '..6. 6.6. ..66 6666', tune=-2.4); tk.pat(44, 'shime', '4343 4343 4343 7...', tune=12); p.cues = dict(piano=0, violin=4, cello=8, strings=12, shakuhachi=20, koto=24, nylon=28, steel=32, drums=36, band=40, taiko=44)
+    for x in (ko, ny, st, ld, rh, bs): x.finish()
+    return p
+def mixit(p):
+    W = dict(send=-11, verb='warm'); [p.mix(k, 'bed', v, **W) for k, v in dict(piano=-18, violin=-18, cello=-18, shaku=-18, koto=-18, nylon=-18, steel=-19).items()]; p.mix('kit', 'bed', -17, comp=(-18, 3, .015, .1, 4, .55), sat=1.6, eq=[('pk', 420, -3, .9), ('pk', 70, 2.5, 1)], room=-14, send=-22); p.mix('lead', 'bed', -20, fn=lambda x: delay(480, .3, .2)(np.repeat(amp(norm(x), 25, (-1, 2, 0), 'v30', 150)[:, None], 2, 1)), send=-12); p.mix('rhy', 'bed', -21, fn=double(27, (1, -2, 1)), send=-20); p.mix('bass', 'bed', -21, comp=(-20, 4), send=None); p.mix('taiko', 'bed', -17, eq=[('hp', 40, 0, .7), ('pk', 380, -3, .9)], room=-10, send=-13); mix_orch(p, 'bed', -20, -9); return mixdown(p)
+if __name__ == '__main__': mixit(build())

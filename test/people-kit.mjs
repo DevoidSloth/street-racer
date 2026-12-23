@@ -1,0 +1,9 @@
+// A crowd without a screen, for the people tests.
+import { readFileSync } from 'node:fs';
+import { Nav } from '../src/world/people/nav.js'; import { unzip } from '../src/world/people/pack.js'; import { Crowd } from '../src/world/people/crowd.js'; import { Motion, makeBody, plant } from '../src/world/people/rig.js'; import { WALKS } from '../src/world/people/cast.js'; import { World } from '../src/sim/world.js';
+const root = new URL('../public/', import.meta.url).pathname; globalThis.fetch = async u => { const b = readFileSync(root+String(u).replace(/^\//, '')); return { ok: true, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset+b.length), json: async () => JSON.parse(b) }; };
+const A = '/assets/people/', buf = p => { const b = readFileSync(root+p); return b.buffer.slice(b.byteOffset, b.byteOffset+b.length); }, motion = new Motion(await unzip(A+'motion.bin.z')), heads = (await unzip(A+'heads.bin.z')).json.items;
+export async function crowdFor(id, o = {}) {
+  const dir = { shinko: 'assets/city/' }[id] ?? `assets/maps/${id}/`, js = JSON.parse(readFileSync(root+dir+(id === 'shinko' ? 'city.json' : 'map.json'))), w = new World(js, new Float32Array(buf(dir+js.field.file)), new Uint8Array(buf(dir+js.surface.file)), js.height ? new Float32Array(buf(dir+js.height.file)) : null), wear = (await unzip(`${A}wear_${id}.bin.z`)).json.items, props = (await unzip(A+'props.bin.z')).json.items, items = {}; for (const s of [heads, wear, props]) for (const [n, i] of Object.entries(s)) items[n] = { name: n, ...i };
+  const f = Object.values(items).find(i => i.J); plant(motion, makeBody(f, Object.values(items).find(h => h.headj && h.sex === f.sex)), [...new Set(Object.values(WALKS).flat())]); const p = await unzip(`${A}nav_${id}.bin.z`), nav = new Nav(p.json, p.buf, p.at, w); return { crowd: new Crowd({ world: w, data: js, env: {}, mapId: id, nav, items, motion, makeBody, density: 1, ...o }), nav, w, js };
+}
